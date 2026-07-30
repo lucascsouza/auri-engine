@@ -1,0 +1,17 @@
+version: "0.1"
+services:
+  auri-postgres:
+    image: postgres:alpine
+    container_name: auri-postgres
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: password
+      POSTGRES_USER: admin
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./docker/postgres:/var/lib/postgresql/18/main
+networks:
+  default:
+    name: auri-network
+    external: true
